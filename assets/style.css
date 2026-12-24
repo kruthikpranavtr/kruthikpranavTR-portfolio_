@@ -114,8 +114,7 @@ section:not(.hero){min-height:calc(100svh - 80px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:22px}
 .proj{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-align:left;cursor:pointer;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .proj:hover{transform:translateY(-7px);border-color:var(--acc)}
-.cover{aspect-ratio:16/10;width:100%;object-fit:cover;object-position:top}
-div.cover{display:grid;place-items:center;text-align:center;padding:20px;font:900 30px/1.1 Outfit,sans-serif;color:#fff;background:radial-gradient(circle at 80% 10%,hsl(var(--h) 80% 55%),transparent 60%),linear-gradient(145deg,hsl(var(--h) 55% 24%),#10132a)}
+.cover{display:block;aspect-ratio:16/10;width:100%;height:auto;object-fit:cover;object-position:top}
 .proj .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .proj .cat{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
 .proj h3{font-size:20px}.proj p{font-size:14px;color:var(--muted)}
