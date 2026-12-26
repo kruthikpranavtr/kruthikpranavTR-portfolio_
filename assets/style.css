@@ -220,3 +220,31 @@ html.js .rv.in{opacity:1;transform:none}
 #bot.drag .panda{transform:scale(1.12)}
 #bot.drag .pm .pa{animation-duration:.22s}
 #bot.drag .pm .lg{animation-duration:.2s}
+
+/* animated trophy on the Awards page (SVG + CSS only) */
+.stage{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:44px;align-items:center}
+.stage .awards{grid-template-columns:repeat(2,1fr)}
+.trophy{position:relative;width:100%;max-width:300px;margin:0 auto;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;user-select:none}
+.trophy svg{display:block;width:100%;height:auto;overflow:visible}
+.trophy .confetti{position:absolute;left:50%;top:34%;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:3}
+.t-rays{transform-origin:130px 160px;animation:t-spin 28s linear infinite}
+.t-glow{transform-origin:130px 160px;animation:t-glow 3.2s ease-in-out infinite alternate}
+.t-tro{transform-origin:130px 316px;animation:t-float 3.2s ease-in-out infinite}
+.t-sh{transform-origin:130px 324px;animation:t-shadow 3.2s ease-in-out infinite}
+.t-star{transform-box:fill-box;transform-origin:center;animation:t-pulse 1.8s ease-in-out infinite alternate}
+.t-sweep{animation:t-sweep 4.2s ease-in-out infinite;transform:skewX(-20deg)}
+.sp{transform-box:fill-box;transform-origin:center;animation:t-twinkle 2.4s ease-in-out infinite}
+.t-dot{animation:t-rise 3.2s ease-out infinite;opacity:0}
+.trophy:hover .t-tro,.trophy:focus-visible .t-tro{animation-duration:1.6s}
+.trophy:hover .t-star{animation-duration:.7s}
+@keyframes t-spin{to{transform:rotate(360deg)}}
+@keyframes t-glow{from{opacity:.65;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
+@keyframes t-float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-12px) rotate(1.2deg)}}
+@keyframes t-shadow{0%,100%{transform:scaleX(1);opacity:.35}50%{transform:scaleX(.82);opacity:.22}}
+@keyframes t-pulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+@keyframes t-sweep{0%{transform:translateX(-20px) skewX(-20deg)}55%,100%{transform:translateX(300px) skewX(-20deg)}}
+@keyframes t-twinkle{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
+@keyframes t-rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+@media(max-width:900px){.stage{grid-template-columns:1fr;gap:20px}.trophy{max-width:210px}}
+@media(max-width:560px){.stage .awards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.trophy svg *{animation:none!important}.sp{transform:scale(1);opacity:1}}

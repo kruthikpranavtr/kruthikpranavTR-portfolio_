@@ -139,7 +139,7 @@ function unletter(el) {
   delete el.dataset.txt; delete el.dataset.al;
 }
 
-const SEL = '.hero-me,.role,.side,.year,.hero-cta .btn,.big,.intro .head>*,.intro .cards>div,.intro .center .btn,.head .eyebrow,.head h2,.head p,.frame,.about>div:last-child>h3,.about>div:last-child>p,.about>div:last-child>.btn,.facts>div,.stats>div,.orbit,.groups>div,.cards>div,.sub,.timeline li,.filters button,.proj,.awards article,.also';
+const SEL = '.hero-me,.role,.side,.year,.hero-cta .btn,.big,.intro .head>*,.intro .cards>div,.intro .center .btn,.head .eyebrow,.head h2,.head p,.frame,.about>div:last-child>h3,.about>div:last-child>p,.about>div:last-child>.btn,.facts>div,.stats>div,.orbit,.groups>div,.cards>div,.sub,.timeline li,.filters button,.proj,.awards article,.trophy,.also';
 const SPLIT = '.big,.role,.head h2,.sub';
 
 function collect(id) {
@@ -387,6 +387,26 @@ document.body.insertAdjacentHTML('beforeend', `
 const box = $('#contact-box');
 $$('[data-contact]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); box.showModal(); }));
 $('.x', box).onclick = () => box.close();
+
+/* trophy: click or press Enter for a confetti burst */
+if ($('.trophy')) {
+  const tr = $('.trophy'), cols = ['#ffd25a', '#8b7bff', '#ff7aa8', '#4fd1ff', '#8ff0a4', '#fff'];
+  const pop = () => {
+    if (calm) return;
+    tr.animate([{transform: 'scale(1)'}, {transform: 'scale(1.1) rotate(-3deg)'}, {transform: 'scale(1)'}], {duration: 450, easing: 'ease-out'});
+    for (let i = 0; i < 28; i++) {
+      const c = document.createElement('i'); c.className = 'confetti'; c.style.background = cols[i % cols.length]; tr.append(c);
+      const a = rnd(-Math.PI * .95, -Math.PI * .05), d = rnd(90, 230), g = rnd(160, 300);
+      c.animate([{transform: 'translate(-50%,0) rotate(0)', opacity: 1},
+        {transform: `translate(calc(-50% + ${Math.cos(a) * d}px),${Math.sin(a) * d}px) rotate(${rnd(-260, 260)}deg)`, opacity: 1, offset: .45},
+        {transform: `translate(calc(-50% + ${Math.cos(a) * d * 1.15}px),${Math.sin(a) * d + g}px) rotate(${rnd(-520, 520)}deg)`, opacity: 0}],
+        {duration: rnd(1100, 1700), easing: 'cubic-bezier(.2,.7,.4,1)'}).finished.then(() => c.remove(), () => c.remove());
+    }
+  };
+  tr.addEventListener('click', pop);
+  tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pop(); } });
+}
+
 /* drag the panda: it follows the pointer, and springs back to its place when let go */
 {
   const bot = $('#bot');
