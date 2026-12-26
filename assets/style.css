@@ -95,7 +95,7 @@ section:not(.hero){min-height:calc(100svh - 80px)}
 .glow{position:absolute;inset:8% 22%;background:radial-gradient(#8b72fa70,transparent 68%)}
 .chip{position:absolute;left:0;top:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px 9px;min-width:88px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:12px;white-space:nowrap;box-shadow:0 0 24px -6px var(--c);will-change:transform}
 .chip img{width:34px;height:34px}
-:root:not(.light) .chip.flask img,:root:not(.light) .chip.rust img{filter:invert(1)}
+:root:not(.light) .chip.flask img,:root:not(.light) .chip.rust img,:root:not(.light) .chip.github img{filter:invert(1)}
 @media(max-width:600px){.orbit{height:430px}.orbit>img{height:300px}.chip{font-size:10px;padding:7px 6px 5px;min-width:58px;gap:3px;border-radius:13px}.chip img{width:22px;height:22px}}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
 .groups div,.awards article,.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
@@ -248,3 +248,5 @@ html.js .rv.in{opacity:1;transform:none}
 @media(max-width:900px){.stage{grid-template-columns:1fr;gap:20px}.trophy{max-width:210px}}
 @media(max-width:560px){.stage .awards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.trophy svg *{animation:none!important}.sp{transform:scale(1);opacity:1}}
+
+:root:not(.light) .chip.pandas img,:root:not(.light) .chip.mysql img{background:#eef0ff;border-radius:9px;padding:3px;box-sizing:content-box}

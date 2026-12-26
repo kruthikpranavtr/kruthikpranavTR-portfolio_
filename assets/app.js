@@ -293,13 +293,13 @@ $$('a[data-go]').forEach(a => a.addEventListener('click', e => {
 if ($('#orbit')) {
 /* skill orbit */
 const orbit = $('#orbit');
-const chips = [['Python','#4b8bdf','python'],['React','#4fd1e8','react'],['Machine Learning','#ff8a3d','ml'],['Node.js','#6cc24a','nodejs'],['RAG','#9b6cff','rag'],['JavaScript','#f4d03f','javascript'],['MongoDB','#3fbf6f','mongodb'],['Rust','#d98b5f','rust'],['Flask','#9da3c8','flask'],['Git','#f0563f','git']].map(([name, col, icon]) => {
+const chips = [['Python','#4b8bdf','python'],['Java','#e76f00','java'],['React','#4fd1e8','react'],['TensorFlow','#ff8f00','tensorflow'],['Machine Learning','#ff8a3d','ml'],['MySQL','#4479a1','mysql'],['Node.js','#6cc24a','nodejs'],['HTML','#e44d26','html5'],['RAG','#9b6cff','rag'],['PyTorch','#ee4c2c','pytorch'],['JavaScript','#f4d03f','javascript'],['Pandas','#8b72fa','pandas'],['MongoDB','#3fbf6f','mongodb'],['CSS','#2965f1','css3'],['Rust','#d98b5f','rust'],['NumPy','#4dabcf','numpy'],['Flask','#9da3c8','flask'],['Supabase','#3ecf8e','supabase'],['Git','#f0563f','git'],['GitHub','#9da3c8','github']].map(([name, col, icon]) => {
   const d = document.createElement('div');
   d.className = 'chip ' + icon; d.style.setProperty('--c', col);
   d.innerHTML = `<img src="assets/icons/${icon}.svg" alt="">${name}`;
   orbit.append(d); return d;
 });
-let turn = 0, last = 0, seen = false, paused = false;
+let turn = 0, last = 0, seen = false;
 function place() {
   const W = orbit.clientWidth, H = orbit.clientHeight;
   chips.forEach((c, i) => {
@@ -311,11 +311,9 @@ function place() {
     c.style.opacity = .85 + .15 * Math.max(0, depth);
   });
 }
-orbit.onpointerenter = () => paused = true;
-orbit.onpointerleave = () => paused = false;
 new IntersectionObserver(es => seen = es[0].isIntersecting).observe(orbit);
 function spin(t) {
-  if (seen && !paused) { turn += Math.min(t - last, 50) * .00022; place(); }
+  if (seen) { turn += Math.min(t - last, 50) * .00022; place(); }
   last = t; requestAnimationFrame(spin);
 }
 place(); addEventListener('resize', place); addEventListener('load', place);
@@ -357,7 +355,7 @@ ${sv('legl', 'lg ll')}${sv('legr', 'lg lr')}${sv('body', 'bd')}${sv('arm', 'pa')
 <svg class="bub" viewBox="0 0 220 197" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#62d7ff"/><stop offset="1" stop-color="#0fa6ec"/></linearGradient></defs>
 <path d="M28 30C45 4 120-2 178 6C215 12 224 60 214 100C204 140 160 160 118 162C100 162 90 160 76 156C70 168 62 184 42 197C46 178 46 165 44 152C16 134 4 90 10 62C12 48 18 38 28 30Z" fill="url(#${u})"/><ellipse cx="62" cy="40" rx="34" ry="12" fill="#fff" opacity=".22" transform="rotate(-14 62 40)"/>
 <g class="dts" fill="#fff"><circle cx="66" cy="86" r="17"/><circle cx="115" cy="89" r="17"/><circle cx="164" cy="92" r="17"/></g>
-<text class="hi" x="118" y="116" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="800" font-size="84" fill="#fff">hi!</text></svg>
+<text class="hi" x="118" y="100" text-anchor="middle" font-family="Outfit,Inter,sans-serif" font-weight="800" font-size="46" textLength="176" lengthAdjust="spacingAndGlyphs" fill="#fff">Contact</text></svg>
 </div></div>`; }; })();
 /* contact: a panda button on every page opens this box */
 document.body.insertAdjacentHTML('beforeend', `
