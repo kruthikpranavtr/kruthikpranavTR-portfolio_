@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kruthik-portfolio-eight.vercel.app/sitemap.xml
